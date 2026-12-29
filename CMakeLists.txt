@@ -71,11 +71,11 @@ set_target_properties(NYX404Scanner PROPERTIES
     VS_DPI_AWARENESS "PerMonitor"
 )
 
-file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/setup_payload.rc.gen"
+file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/setup_payload_$<CONFIG>.rc.gen"
     CONTENT "101 ICON \"${CMAKE_CURRENT_SOURCE_DIR}/resources/nyx404.ico\"\n301 RCDATA \"$<TARGET_FILE:NYX404Scanner>\"\n")
 add_custom_command(
     OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/setup_payload.rc"
-    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_BINARY_DIR}/setup_payload.rc.gen" "${CMAKE_CURRENT_BINARY_DIR}/setup_payload.rc"
+    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_BINARY_DIR}/setup_payload_$<CONFIG>.rc.gen" "${CMAKE_CURRENT_BINARY_DIR}/setup_payload.rc"
     DEPENDS NYX404Scanner "${CMAKE_CURRENT_SOURCE_DIR}/resources/nyx404.ico"
     COMMENT "Generating NYX404Setup embedded payload resource"
 )
