@@ -1,0 +1,21 @@
+# Build & packaging outputs
+build/
+dist/
+out/
+.vs/
+.vscode/
+
+# Visual Studio & user state
+*.user
+*.suo
+*.sln
+*.vcxproj*
+CMakeUserPresets.json
+
+# Private keys, quarantine artifacts & local app data
+nyx404_keys.json
+*.nyx404quar
+vt_key.bin
+abuse_key.bin
+history.json
+settings.json
